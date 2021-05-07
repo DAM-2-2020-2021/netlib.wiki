@@ -1,10 +1,10 @@
 ## General concepts
-Netlib uses byte streams to send and receive data between nodes in order to make communications efficient. Operation with byte streams is not required. Netlib offers a high level of abstraction for packet serialization/de-serialization. [Custom packet types](#custom-packet-types) can be used to declare objects that can be sent and received between nodes running the same program.
+In order to make communications efficient netlib uses byte streams to send and receive data between nodes. Operations with byte streams is not required. Netlib offers a high level of abstraction for packet serialization/de-serialization. [Custom packet types](#custom-packet-types) are used to declare objects that can be sent and received between nodes running the same program.
 
-Note that packets sent to other nodes use a 4 character string to be easily identified.
+All packets have a unique string with a maximum of 4 characters that identifies them.
 
 ## Custom packet types
-Netlib offers the ability to create custom packet types. Custom packet objects must contain the following annotatinos:
+Netlib offers the ability to create custom packet types. Custom packet objects must contain the following annotations:
 - `@PacketType("")`: specify the packet's type (4 character long string).
 - `@PacketAttribute`: specify an object's attribute to be serialized/de-serialized.
 
