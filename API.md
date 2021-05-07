@@ -51,7 +51,7 @@ manager.add(CustomPacket.class, (id, object) -> {
 ```
 When a custom packet is received the anonymous function will be executed. The sender node's id and the de-serialized custom packet object will be available as parameters.
 
-If removal of a custom packet type is needed, either the packet type (string) or the class can be used:
+If the removal of a custom packet type is needed, either the packet type (string) or the class can be used:
 ```java
 manager.remove("TYPE");
 manager.remove(CustomPacket.class);
