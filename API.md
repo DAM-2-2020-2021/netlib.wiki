@@ -26,7 +26,7 @@ Note that a custom packet must:
 - have an empty public constructor.
 - only declare `@PacketAttribute` for supported types.
 
-### Supported types
+### PacketAttribute types
 | Primitive type | Object type |     State     |
 |----------------|-------------|:-------------:|
 | byte           | Byte        |   supported   |
