@@ -42,17 +42,17 @@ Note that a custom packet:
 **Note:** support for String attributes is planned.
 
 ## How to receive packets
-In order to receive and process custom packets, `NodeManager` must be used. `NodeManager` offers the ability to register packet types and process them easily.
+In order to receive and process custom packets, `NodeManager` can be used. `NodeManager` offers the ability to register packet types and process them easily.
 
 The following code specifies how to process the incoming custom packet type `CustomPacket`:
 ```java
 NodeManager manager = new NodeManager();
 manager.add(CustomPacket.class, (id, object) -> {
-    System.out.println("received a CustomPacket from node with id: " + id);
+    System.out.println("received a CustomPacket type from node with id: " + id);
     // process received object
 });
 ```
-When a custom packet is received the anonymous function will be executed. The sender node's id and the de-serialized custom packet object will be available as parameters.
+When a custom packet is received its corresponding anonymous function will be executed. The sender node's id and the de-serialized custom packet object will be available as parameters.
 
 If the removal of a custom packet type is needed, either the packet type (string) or the class can be used:
 ```java
