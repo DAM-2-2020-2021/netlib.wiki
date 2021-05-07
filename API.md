@@ -9,7 +9,7 @@ Netlib offers the ability to create custom packet types. Custom packet objects m
 - `@PacketAttribute`: specify an object's attribute to be serialized/de-serialized.
 
 The following code declares a new class called "TestPacket" and specifies the packet type "TEST" and then declares two object attributes to be serialized/de-serialized.
-```
+```java
 @PacketType("TEST")
 public class TestPacket {
     @PacketAttribute
@@ -38,4 +38,13 @@ Note that a custom packet must:
 | boolean        | Boolean     | not supported |
 | -              | String      | not supported |
 
-## How to detect when a packet is received
+## How to receive packets
+In order to receive and process custom packets, `NodeManager` must be used. `NodeManager` offers the ability to register packet types and process them easily.
+```java
+NodeManager manager = new NodeManager();
+manager.add(CustomPacket.class, (id, object) -> {
+    System.out.println("received a CustomPacket from node with id: " + id);
+    // process received object
+});
+```
+When a `CustomPacket` is received the anonymous function will be executed. The sender node's id and the de-serialized cutsom packet object will be available as parameters.
