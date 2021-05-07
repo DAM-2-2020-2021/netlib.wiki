@@ -27,16 +27,16 @@ Note that a custom packet must:
 - only declare `@PacketAttribute` for supported types.
 
 ### PacketAttribute types
-| Primitive type | Object type |     State     |
-|----------------|-------------|:-------------:|
-| byte           | Byte        |   supported   |
-| short          | Short       |   supported   |
-| int            | Integer     |   supported   |
-| long           | Long        |   supported   |
-| float          | Float       |   supported   |
-| double         | Double      |   supported   |
-| boolean        | Boolean     | not supported |
-| -              | String      | not supported |
+| Primitive type | Object type |  Supported  |
+|----------------|-------------|:-----------:|
+| byte           | Byte        |      ✔️     |
+| short          | Short       |      ✔️     |
+| int            | Integer     |      ✔️     |
+| long           | Long        |      ✔️     |
+| float          | Float       |      ✔️     |
+| double         | Double      |      ✔️     |
+| boolean        | Boolean     |      ❌     |
+| -              | String      |      ❌     |
 
 **Note:** support for String types is planned.
 
