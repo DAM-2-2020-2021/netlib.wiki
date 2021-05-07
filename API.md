@@ -40,6 +40,8 @@ Note that a custom packet must:
 
 ## How to receive packets
 In order to receive and process custom packets, `NodeManager` must be used. `NodeManager` offers the ability to register packet types and process them easily.
+
+The following code specifies how to process the incoming custom packet type `CustomPacket`:
 ```java
 NodeManager manager = new NodeManager();
 manager.add(CustomPacket.class, (id, object) -> {
@@ -47,4 +49,10 @@ manager.add(CustomPacket.class, (id, object) -> {
     // process received object
 });
 ```
-When a `CustomPacket` is received the anonymous function will be executed. The sender node's id and the de-serialized cutsom packet object will be available as parameters.
+When a custom packet is received the anonymous function will be executed. The sender node's id and the de-serialized custom packet object will be available as parameters.
+
+If removal of a custom packet type is needed, either the packet type (string) or the class can be used:
+```java
+manager.remove("TYPE");
+manager.remove(CustomPacket.class);
+```
