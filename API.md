@@ -22,12 +22,13 @@ Note that a custom packet must:
 - only declare `@PacketAttribute` for supported types.
 
 ### Supported types
-- `byte`/`Byte`
-- `short`/`Short`
-- `int`/`Integer`
-- `long`/`Long`
-- `float`/`Float`
-- `double`/`Double`
-- `char`/`Character`
-
-String type is not supported yet.
+| Primitive type | Object type |     State     |
+|----------------|-------------|:-------------:|
+| byte           | Byte        |   supported   |
+| short          | Short       |   supported   |
+| int            | Integer     |   supported   |
+| long           | Long        |   supported   |
+| float          | Float       |   supported   |
+| double         | Double      |   supported   |
+| boolean        | Boolean     | not supported |
+| -              | String      | not supported |
