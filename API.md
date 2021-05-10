@@ -38,6 +38,12 @@ Note that a custom packet:
 | double         | Double      |      ✔️     |
 | boolean        | Boolean     |      ❌     |
 | -              | String      |      ✔️     |
+| byte[]         | -           |      ✔️     |
+| short[]        | -           |      ✔️     |
+| int[]          | -           |      ✔️     |
+| long[]         | -           |      ✔️     |
+| float[]        | -           |      ✔️     |
+| double[]       | -           |      ✔️     |
 
 ## How to receive packets
 In order to receive and process custom packets, `NodeManager` can be used. `NodeManager` offers the ability to register packet types and process them easily.
