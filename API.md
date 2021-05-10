@@ -46,7 +46,7 @@ Note that a custom packet:
 | boolean[]      | -           |     ❌     |
 | -              | String      |      ✔️     |
 
-## How to receive packets
+## Receive packets
 In order to receive and process custom packets, `NodeManager` can be used. `NodeManager` offers the ability to register packet types and process them easily.
 
 The following code specifies how to process the incoming custom packet type `CustomPacket`:
