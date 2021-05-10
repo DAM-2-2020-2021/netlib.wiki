@@ -5,8 +5,8 @@ All packets have a unique string with a maximum of 4 characters that identifies 
 
 ## Custom packet types
 Netlib offers the ability to create custom packet types. Custom packet objects must contain the following annotations:
-- `@PacketType("")`{.java}: specify the packet's type (4 character long string).
-- `@PacketAttribute`{:.java}: specify an object's attribute to be serialized/de-serialized.
+- `@PacketType("")`: specify the packet's type (4 character long string).
+- `@PacketAttribute`: specify an object's attribute to be serialized/de-serialized.
 
 The following code declares a new class called "CustomPacket" and specifies the packet type "TEST" and then declares two object attributes to be serialized/de-serialized.
 ```java
@@ -23,7 +23,7 @@ public class CustomPacket {
 ```
 Note that a custom packet:
 - must have a unique string (4 characters max) as packet type.
-- must have `@PacketType`{:.java} annotation above class declaration.
+- must have `@PacketType` annotation above class declaration.
 - must have an empty public constructor.
 - can only declare `@PacketAttribute` for supported types.
 
