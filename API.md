@@ -31,19 +31,19 @@ Note that a custom packet:
 | Primitive type | Object type |  Supported  |
 |----------------|-------------|:-----------:|
 | byte           | Byte        |      ✔️     |
-| short          | Short       |      ✔️     |
-| int            | Integer     |      ✔️     |
-| long           | Long        |      ✔️     |
-| float          | Float       |      ✔️     |
-| double         | Double      |      ✔️     |
-| boolean        | Boolean     |      ❌     |
 | byte[]         | -           |      ✔️     |
+| short          | Short       |      ✔️     |
 | short[]        | -           |      ✔️     |
+| int            | Integer     |      ✔️     |
 | int[]          | -           |      ✔️     |
+| long           | Long        |      ✔️     |
 | long[]         | -           |      ✔️     |
+| float          | Float       |      ✔️     |
 | float[]        | -           |      ✔️     |
+| double         | Double      |      ✔️     |
 | double[]       | -           |      ✔️     |
-| boolean[]      | -           |      ❌     |
+| boolean        | Boolean     |     ❌     |
+| boolean[]      | -           |     ❌     |
 | -              | String      |      ✔️     |
 
 ## How to receive packets
