@@ -47,19 +47,19 @@ Note that a custom packet:
 | -              | String      |      ✔️     |
 
 ## Receive packets
-In order to receive and process custom packets, `NodeManager` can be used. `NodeManager` offers the ability to register packet types and process them easily.
+Once a custom packet type has been declared it can be registered so that netlib knows how to handle that specific packet type. For every registered packet type, an anonymous function must be assigned. That way, when a packet type is received its corresponding anonymous function will be executed.
 
 The following code specifies how to process the incoming custom packet type `CustomPacket`:
 ```java
 NodeManager manager = new NodeManager();
-manager.add(CustomPacket.class, (id, object) -> {
+manager.add(CustomPacket.class, (id, customPacket) -> {
+    // sender's node id and received custom packet object are available as function parameters
+    // process received CustomPacket object
     System.out.println("received a CustomPacket type from node with id: " + id);
-    // process received object
 });
 ```
-When a custom packet is received its corresponding anonymous function will be executed. The sender node's id and the de-serialized custom packet object will be available as parameters.
 
-If the removal of a custom packet type is needed, either the packet type (string) or the class can be used:
+If the removal of a registered custom packet type is needed, either the packet type (string) or the class can be used:
 ```java
 manager.remove("TYPE");
 manager.remove(CustomPacket.class);
