@@ -1,14 +1,14 @@
 ## General concepts
-In order to make communications efficient netlib uses byte streams to send and receive data between nodes. Operations with byte streams is not required. Netlib offers a high level of abstraction for packet serialization/de-serialization. [Custom packet types](#custom-packet-types) are used to declare objects that can be sent and received between nodes running the same program.
+In order to make communications efficient netlib uses byte streams to send and receive data between nodes. Since netlib offers a high level of abstraction for packet serialization/de-serialization, operation with byte streams is not required. Instead, [custom packet types](#custom-packet-types) are used to declare objects that can be sent and received between nodes running the same program.
 
-All packets have a unique string with a maximum of 4 characters that identifies them.
+Internally, all packets have a unique string (4 characters max) that identifies them.
 
 ## Custom packet types
-Netlib offers the ability to create custom packet types. Custom packet objects must contain the following annotations:
+Netlib offers the ability to send and receive packets in the form of objects. A custom packet object must be declared with the following annotations:
 - `@PacketType("")`: specify the packet's type (4 character long string).
 - `@PacketAttribute`: specify an object's attribute to be serialized/de-serialized.
 
-The following code declares a new class called "CustomPacket" and specifies the packet type "TEST" and then declares two object attributes to be serialized/de-serialized.
+The following code declares a class called "CustomPacket" and specifies the packet type "TEST" then declares two object attributes to be serialized/de-serialized.
 ```java
 @PacketType("TEST")
 public class CustomPacket {
@@ -43,7 +43,7 @@ Note that a custom packet:
 | double         | Double      |      ✔️     |
 | double[]       | -           |      ✔️     |
 | boolean        | Boolean     |     ❌     |
-| boolean[]      | -           |     ❌     |
+| boolean[]      | Boolean[]   |     ❌     |
 | -              | String      |      ✔️     |
 
 ## Receive packets
