@@ -52,7 +52,7 @@ Once a custom packet type has been declared it can be registered so that netlib 
 The following code specifies how to process the incoming custom packet type `CustomPacket`:
 ```java
 NodeManager manager = new NodeManager();
-manager.add(CustomPacket.class, (id, customPacket) -> {
+manager.register(CustomPacket.class, (id, customPacket) -> {
     // sender's node id and received custom packet object are available as function parameters
     // process received CustomPacket object
     System.out.println("received a CustomPacket type from node with id: " + id);
@@ -61,6 +61,6 @@ manager.add(CustomPacket.class, (id, customPacket) -> {
 
 If the removal of a registered custom packet type is needed, either the packet type (string) or the class can be used:
 ```java
-manager.remove("TYPE");
-manager.remove(CustomPacket.class);
+manager.unregister("TYPE");
+manager.unregister(CustomPacket.class);
 ```
