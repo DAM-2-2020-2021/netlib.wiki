@@ -1,7 +1,19 @@
 ## General concepts
 In order to make communications efficient netlib uses byte streams to send and receive data between nodes. Since netlib offers a high level of abstraction for packet serialization/de-serialization, operation with byte streams is not required. Instead, [custom packet types](#custom-packet-types) are used to declare objects that can be sent and received between nodes running the same program.
 
+Every node on the network is identified by a positive numeric unique ID. This ID must be specified when using the library.
+
 Internally, all packets have a unique string (4 characters max) that identifies them.
+
+## NodeManager
+`NodeManager` is the main component used to interface with the library. It discovers other nodes on the network, keeps track of other nodes' IDs and manages connections with other nodes.
+
+When initializing `NodeManager` an ID must be specified along with the subnet or network interface that the node is connected to.
+
+Usage example:
+```
+NodeManager manager = new NodeManager(1, '192.168.1');
+```
 
 ## Custom packet types
 Netlib offers the ability to send and receive packets in the form of objects. A custom packet object must be declared with the following annotations:
