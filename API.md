@@ -1,20 +1,18 @@
 ## General concepts
 In order to make communications efficient netlib uses byte streams to send and receive data between nodes. Since netlib offers a high level of abstraction for packet serialization/de-serialization, operation with byte streams is not required. Instead, [custom packet types](#custom-packet-types) are used to declare objects that can be sent and received between nodes running the same program.
 
-**Note:** in the following explanation you might read the following terms:
-- Node: a device on the network that.
-- Node ID: positive numeric unique ID that identifies a single node.
-- Packet type: 4 character string used to identify a packet type.
+In the following explanation you might come across the following terms:
+- **Node**: a device on the network that is running netlib.
+- **Node ID**: positive numeric unique ID that identifies a single node.
+- **Packet type**: 4 character string used to identify a packet type.
 
 ## NodeManager
-`NodeManager` is the main component used to interface with the library. It discovers other nodes on the network, keeps track of other nodes' IDs, manages and listens for connections. Only one `NodeManager` should be used for a single network.
-
-Every node on the network is identified by a node ID. When initializing `NodeManager` this ID must be specified along with the subnet or network interface that the node is connected to.
+`NodeManager` is the main component used to interface with the library. It discovers other nodes on the network, keeps track of other nodes' IDs and listens for connections. Since every node on the network is identified by a node ID. When initializing `NodeManager` this ID must be specified along with the subnet or network interface that the node is connected to.
 
 Usage example:
 ```java
 NodeManager manager = new NodeManager(1, '192.168.1'); // initialize a NodeManager with ID 1 and the subnet '192.168.1'
-manager.discover(); // discover other nodes on the network running the same program
+manager.discover(); // discover other nodes on the network
 manager.send(2, packet); // send a packet to node with ID 2
 ```
 
